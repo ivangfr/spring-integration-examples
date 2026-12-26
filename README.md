@@ -9,9 +9,9 @@ The goal of this project is to learn [`Spring Integration`](https://docs.spring.
 
 On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-Concepts (PoCs) and articles. You can easily search for the technology you are interested in using the filter. Who knows, perhaps I have already implemented a PoC or written an article about what you are looking for.
 
-## Project Architecture
+## Project Overview
 
-![project-diagram](documentation/project-diagram.png)
+![project-overview](documentation/project-overview.png)
 
 ## Applications
 
@@ -155,7 +155,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
     ```bash
     ./stop-services.sh
     ```
-- To stop and remove `MongoDB` and docker compose network, go to a terminal and, inside the `spring-integration-examples` root folder, run the command below:
+- To stop and remove `MongoDB` and Compose network, go to a terminal and, inside the `spring-integration-examples` root folder, run the command below:
   ```bash
   docker compose down -v
   ```
