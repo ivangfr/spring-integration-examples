@@ -169,10 +169,28 @@ To remove the Docker images created by this project, go to a terminal and, insid
 
 ## Running Tests
 
-In a terminal, make sure you are in the `spring-integration-examples` root folder, and run the following command:
-```bash
-./mvnw clean test
-```
+- In a terminal, make sure you are inside the `spring-integration-examples` root folder.
+- Run the following commands to execute the tests for each module:
+
+  - **calculator-api**
+    ```bash
+    ./mvnw clean test --projects calculator-api
+    ```
+
+  - **file-service**
+    ```bash
+    ./mvnw clean test --projects file-service
+    ```
+
+  - **spring-integration-shell**
+    ```bash
+    ./mvnw clean test --projects spring-integration-shell
+    ```
+
+- Alternatively, to run all tests at once:
+  ```bash
+  ./mvnw clean test
+  ```
 
 ## Code Formatting
 
