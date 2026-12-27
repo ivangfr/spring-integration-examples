@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/files")
 public class FileController {
 
-    private final MyFileService myFileService;
+  private final MyFileService myFileService;
 
-    @GetMapping("/{filename}")
-    public MyFile getFile(@PathVariable String filename) throws MyFileNotFoundException {
-        return myFileService.getFile(filename);
-    }
+  @GetMapping("/{filename}")
+  public MyFile getFile(@PathVariable String filename) throws MyFileNotFoundException {
+    return myFileService.getFile(filename);
+  }
 }

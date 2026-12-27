@@ -21,28 +21,30 @@ import org.springframework.messaging.MessageHandler;
 @EnableIntegration
 public class IntegrationConfig {
 
-    @Bean
-    MessageChannel gatewayChannel() {
-        return new PublishSubscribeChannel();
-    }
+  @Bean
+  MessageChannel gatewayChannel() {
+    return new PublishSubscribeChannel();
+  }
 
-    @Router(inputChannel = "gatewayChannel")
-    @Bean
-    PayloadTypeRouter payloadTypeRouter() {
-        PayloadTypeRouter router = new PayloadTypeRouter();
-        router.setChannelMapping(CalculatorApiRequest.class.getName(), "calculatorRouterChannel");
-        router.setChannelMapping(GreetingRequest.class.getName(), "greetingRouterChannel");
-        router.setChannelMapping(FileInfoRequest.class.getName(), "fileInfoRouterChannel");
-        return router;
-    }
+  @Router(inputChannel = "gatewayChannel")
+  @Bean
+  PayloadTypeRouter payloadTypeRouter() {
+    PayloadTypeRouter router = new PayloadTypeRouter();
+    router.setChannelMapping(CalculatorApiRequest.class.getName(), "calculatorRouterChannel");
+    router.setChannelMapping(GreetingRequest.class.getName(), "greetingRouterChannel");
+    router.setChannelMapping(FileInfoRequest.class.getName(), "fileInfoRouterChannel");
+    return router;
+  }
 
-    @ServiceActivator(inputChannel = "writeFileChannel")
-    @Bean
-    MessageHandler fileWritingMessageHandler() {
-        Expression directoryExpression = new SpelExpressionParser().parseExpression("headers.file_originalFile");
-        FileWritingMessageHandler fileWritingMessageHandler = new FileWritingMessageHandler(directoryExpression);
-        fileWritingMessageHandler.setFileExistsMode(FileExistsMode.APPEND);
-        fileWritingMessageHandler.setExpectReply(false);
-        return fileWritingMessageHandler;
-    }
+  @ServiceActivator(inputChannel = "writeFileChannel")
+  @Bean
+  MessageHandler fileWritingMessageHandler() {
+    Expression directoryExpression =
+        new SpelExpressionParser().parseExpression("headers.file_originalFile");
+    FileWritingMessageHandler fileWritingMessageHandler =
+        new FileWritingMessageHandler(directoryExpression);
+    fileWritingMessageHandler.setFileExistsMode(FileExistsMode.APPEND);
+    fileWritingMessageHandler.setExpectReply(false);
+    return fileWritingMessageHandler;
+  }
 }

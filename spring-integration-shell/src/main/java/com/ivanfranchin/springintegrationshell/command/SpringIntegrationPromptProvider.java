@@ -8,8 +8,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class SpringIntegrationPromptProvider implements PromptProvider {
 
-    @Override
-    public AttributedString getPrompt() {
-        return new AttributedString("spring-integration-shell> ", AttributedStyle.DEFAULT.foreground(AttributedStyle.YELLOW));
-    }
+  @Override
+  public AttributedString getPrompt() {
+    return new AttributedString(
+        "spring-integration-shell> ", AttributedStyle.DEFAULT.foreground(AttributedStyle.YELLOW));
+  }
 }

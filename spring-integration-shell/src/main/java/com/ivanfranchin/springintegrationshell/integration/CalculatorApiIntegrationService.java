@@ -9,14 +9,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class CalculatorApiIntegrationService {
 
-    private final CalculatorApiClient calculatorApiClient;
+  private final CalculatorApiClient calculatorApiClient;
 
-    public CalculatorApiIntegrationService(CalculatorApiClient calculatorApiClient) {
-        this.calculatorApiClient = calculatorApiClient;
-    }
+  public CalculatorApiIntegrationService(CalculatorApiClient calculatorApiClient) {
+    this.calculatorApiClient = calculatorApiClient;
+  }
 
-    @ServiceActivator(inputChannel = "calculatorRouterChannel")
-    public String calculatorHandler(@Payload CalculatorApiRequest calculatorApiRequest) {
-        return calculatorApiClient.calculate(calculatorApiRequest);
-    }
+  @ServiceActivator(inputChannel = "calculatorRouterChannel")
+  public String calculatorHandler(@Payload CalculatorApiRequest calculatorApiRequest) {
+    return calculatorApiClient.calculate(calculatorApiRequest);
+  }
 }

@@ -37,7 +37,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 ## Prerequisites
 
-- [`Java 21`](https://www.oracle.com/java/technologies/downloads/#java21) or higher;
+- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher;
 - A containerization tool (e.g., [`Docker`](https://www.docker.com), [`Podman`](https://podman.io), etc.)
 
 ## Start Environment
@@ -126,7 +126,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
   The `spring-integration-shell` UI and a sample of execution:
 
-  ![spring-integration-shell](documentation/spring-integration-shell.jpeg)
+  ![spring-integration-shell](documentation/spring-integration-shell.png)
 
 - **file-service**
 
@@ -166,6 +166,31 @@ To remove the Docker images created by this project, go to a terminal and, insid
 ```bash
 ./remove-docker-images.sh
 ```
+
+## Running Tests
+
+In a terminal, make sure you are in the `spring-integration-examples` root folder, and run the following command:
+```bash
+./mvnw clean test
+```
+
+## Code Formatting
+
+- To check that the source code follows the formatting rules, run:
+
+  ```bash
+  ./mvnw spotless:check
+  ```
+
+- To fix formatting violations, run:
+
+  ```bash
+  ./mvnw spotless:apply
+  ```
+
+## How to optimize PNG screenshots in documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
 
 ## Support
 

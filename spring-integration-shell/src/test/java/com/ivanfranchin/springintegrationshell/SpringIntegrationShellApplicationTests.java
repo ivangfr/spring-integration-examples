@@ -1,14 +1,12 @@
 package com.ivanfranchin.springintegrationshell;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@Disabled
-@SpringBootTest
+@SpringBootTest(
+    properties = {"spring.shell.interactive.enabled=false", "application.outbound.path=target"})
 class SpringIntegrationShellApplicationTests {
 
-    @Test
-    void contextLoads() {
-    }
+  @Test
+  void contextLoads() {}
 }

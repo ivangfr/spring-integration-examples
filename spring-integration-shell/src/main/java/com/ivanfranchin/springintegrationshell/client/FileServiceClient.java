@@ -7,6 +7,6 @@ import org.springframework.web.service.annotation.HttpExchange;
 @HttpExchange("/api/files")
 public interface FileServiceClient {
 
-    @GetExchange("/{filename}")
-    String getFile(@PathVariable String filename);
+  @GetExchange("/{filename}")
+  String getFile(@PathVariable String filename);
 }
