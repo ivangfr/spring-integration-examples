@@ -9,14 +9,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class MyFileService {
 
-    private final MyFileRepository myFileRepository;
+  private final MyFileRepository myFileRepository;
 
-    public MyFile getFile(String filename) throws MyFileNotFoundException {
-        return myFileRepository.findById(filename)
-                .orElseThrow(() -> new MyFileNotFoundException(String.format("File with name '%s' not found", filename)));
-    }
+  public MyFile getFile(String filename) throws MyFileNotFoundException {
+    return myFileRepository
+        .findById(filename)
+        .orElseThrow(() ->
+            new MyFileNotFoundException(String.format("File with name '%s' not found", filename)));
+  }
 
-    public MyFile saveFile(MyFile myFile) {
-        return myFileRepository.save(myFile);
-    }
+  public MyFile saveFile(MyFile myFile) {
+    return myFileRepository.save(myFile);
+  }
 }

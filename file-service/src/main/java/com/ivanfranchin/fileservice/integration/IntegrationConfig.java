@@ -1,5 +1,6 @@
 package com.ivanfranchin.fileservice.integration;
 
+import java.io.File;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -16,38 +17,36 @@ import org.springframework.integration.file.inbound.FileReadingMessageSource.Wat
 import org.springframework.integration.file.transformer.FileToStringTransformer;
 import org.springframework.messaging.MessageChannel;
 
-import java.io.File;
-
 @Slf4j
 @Configuration
 @EnableIntegration
 public class IntegrationConfig {
 
-    @Value("${application.inbound.path}")
-    private String inboundPath;
+  @Value("${application.inbound.path}")
+  private String inboundPath;
 
-    @Bean
-    MessageChannel fileInputChannel() {
-        return new DirectChannel();
-    }
+  @Bean
+  MessageChannel fileInputChannel() {
+    return new DirectChannel();
+  }
 
-    @Bean
-    @InboundChannelAdapter(value = "fileInputChannel", poller = @Poller(fixedDelay = "1000"))
-    MessageSource<File> fileReadingMessageSource() {
-        File directory = new File(inboundPath);
-        log.info("Application Inbound Path is \"{}\"", directory);
+  @Bean
+  @InboundChannelAdapter(value = "fileInputChannel", poller = @Poller(fixedDelay = "1000"))
+  MessageSource<File> fileReadingMessageSource() {
+    File directory = new File(inboundPath);
+    log.info("Application Inbound Path is \"{}\"", directory);
 
-        FileReadingMessageSource fileReadingMessageSource = new FileReadingMessageSource();
-        fileReadingMessageSource.setDirectory(directory);
-        fileReadingMessageSource.setFilter(new SimplePatternFileListFilter("*.txt"));
-        fileReadingMessageSource.setUseWatchService(true);
-        fileReadingMessageSource.setWatchEvents(WatchEventType.CREATE, WatchEventType.MODIFY);
-        return fileReadingMessageSource;
-    }
+    FileReadingMessageSource fileReadingMessageSource = new FileReadingMessageSource();
+    fileReadingMessageSource.setDirectory(directory);
+    fileReadingMessageSource.setFilter(new SimplePatternFileListFilter("*.txt"));
+    fileReadingMessageSource.setUseWatchService(true);
+    fileReadingMessageSource.setWatchEvents(WatchEventType.CREATE, WatchEventType.MODIFY);
+    return fileReadingMessageSource;
+  }
 
-    @Bean
-    @Transformer(inputChannel = "fileInputChannel", outputChannel = "transformerFileChannel")
-    FileToStringTransformer fileToStringTransformer() {
-        return new FileToStringTransformer();
-    }
+  @Bean
+  @Transformer(inputChannel = "fileInputChannel", outputChannel = "transformerFileChannel")
+  FileToStringTransformer fileToStringTransformer() {
+    return new FileToStringTransformer();
+  }
 }

@@ -10,14 +10,14 @@ import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 @Configuration
 public class FileServiceClientConfig {
 
-    @Value("${file-service.url}")
-    private String fileServiceUrl;
+  @Value("${file-service.url}")
+  private String fileServiceUrl;
 
-    @Bean
-    FileServiceClient fileServiceClient(RestClient.Builder builder) {
-        RestClient restClient = builder.baseUrl(fileServiceUrl).build();
-        RestClientAdapter adapter = RestClientAdapter.create(restClient);
-        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
-        return factory.createClient(FileServiceClient.class);
-    }
+  @Bean
+  FileServiceClient fileServiceClient(RestClient.Builder builder) {
+    RestClient restClient = builder.baseUrl(fileServiceUrl).build();
+    RestClientAdapter adapter = RestClientAdapter.create(restClient);
+    HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
+    return factory.createClient(FileServiceClient.class);
+  }
 }

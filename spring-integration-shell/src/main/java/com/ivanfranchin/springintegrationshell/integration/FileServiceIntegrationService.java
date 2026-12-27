@@ -9,14 +9,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class FileServiceIntegrationService {
 
-    private final FileServiceClient fileServiceClient;
+  private final FileServiceClient fileServiceClient;
 
-    public FileServiceIntegrationService(FileServiceClient fileServiceClient) {
-        this.fileServiceClient = fileServiceClient;
-    }
+  public FileServiceIntegrationService(FileServiceClient fileServiceClient) {
+    this.fileServiceClient = fileServiceClient;
+  }
 
-    @ServiceActivator(inputChannel = "fileInfoRouterChannel")
-    public String fileInfoHandler(@Payload FileInfoRequest fileInfoRequest) {
-        return fileServiceClient.getFile(fileInfoRequest.filename());
-    }
+  @ServiceActivator(inputChannel = "fileInfoRouterChannel")
+  public String fileInfoHandler(@Payload FileInfoRequest fileInfoRequest) {
+    return fileServiceClient.getFile(fileInfoRequest.filename());
+  }
 }

@@ -1,7 +1,7 @@
 services:
 
   mongodb:
-    image: 'mongo:8.2.2'
+    image: 'mongo:8.3.18'
     container_name: 'mongodb'
     restart: 'unless-stopped'
     ports:

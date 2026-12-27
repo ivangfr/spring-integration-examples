@@ -8,6 +8,6 @@ import org.springframework.web.service.annotation.PostExchange;
 @HttpExchange("/api/calculate")
 public interface CalculatorApiClient {
 
-    @PostExchange
-    String calculate(@RequestBody CalculatorApiRequest calculatorApiRequest);
+  @PostExchange
+  String calculate(@RequestBody CalculatorApiRequest calculatorApiRequest);
 }

@@ -13,19 +13,19 @@ import org.springframework.messaging.MessageChannel;
 @EnableIntegration
 public class IntegrationConfig {
 
-    @Bean
-    MessageChannel gatewayChannel() {
-        return new PublishSubscribeChannel();
-    }
+  @Bean
+  MessageChannel gatewayChannel() {
+    return new PublishSubscribeChannel();
+  }
 
-    @Router(inputChannel = "gatewayChannel")
-    @Bean
-    ExpressionEvaluatingRouter expressionEvaluatingRouter() {
-        ExpressionEvaluatingRouter router = new ExpressionEvaluatingRouter("payload.operation");
-        router.setChannelMapping(OperationRequest.Type.ADD.name(), "addRouterChannel");
-        router.setChannelMapping(OperationRequest.Type.SUBTRACT.name(), "subtractRouterChannel");
-        router.setChannelMapping(OperationRequest.Type.DIVIDE.name(), "divideRouterChannel");
-        router.setChannelMapping(OperationRequest.Type.MULTIPLY.name(), "multiplyRouterChannel");
-        return router;
-    }
+  @Router(inputChannel = "gatewayChannel")
+  @Bean
+  ExpressionEvaluatingRouter expressionEvaluatingRouter() {
+    ExpressionEvaluatingRouter router = new ExpressionEvaluatingRouter("payload.operation");
+    router.setChannelMapping(OperationRequest.Type.ADD.name(), "addRouterChannel");
+    router.setChannelMapping(OperationRequest.Type.SUBTRACT.name(), "subtractRouterChannel");
+    router.setChannelMapping(OperationRequest.Type.DIVIDE.name(), "divideRouterChannel");
+    router.setChannelMapping(OperationRequest.Type.MULTIPLY.name(), "multiplyRouterChannel");
+    return router;
+  }
 }

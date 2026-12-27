@@ -1,5 +1,3 @@
 package com.ivanfranchin.springintegrationshell.dto;
 
-public record GreetingRequest(String name) {
-}
-
+public record GreetingRequest(String name) {}

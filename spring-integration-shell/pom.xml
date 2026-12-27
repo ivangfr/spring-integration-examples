@@ -26,8 +26,6 @@
     </scm>
     <properties>
         <spring-shell.version>4.0.0</spring-shell.version>
-        <spring-web.version>7.0.2</spring-web.version>
-        <jackson-databind.version>2.20.1</jackson-databind.version>
     </properties>
     <dependencies>
         <dependency>
@@ -50,17 +48,6 @@
         <dependency>
             <groupId>org.springframework.shell</groupId>
             <artifactId>spring-shell-starter-jansi</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-web</artifactId>
-            <version>${spring-web.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>${jackson-databind.version}</version>
         </dependency>
 
         <dependency>
